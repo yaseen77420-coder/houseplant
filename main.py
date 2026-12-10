@@ -8,10 +8,12 @@ Standard library only, no network, reads nothing.
 
 import os
 
+MAX_CHARS = 200  # the sealed scorer's limit for this bounty
+
 LINE = "No rush. I have only been holding this one leaf up since Tuesday, and it is doing fine. Mostly."
 
 assert "\n" not in LINE and LINE.strip(), "entry must be one non-blank line"
-assert 1 <= len(LINE) <= 200, "entry must be 1-200 characters"
+assert 1 <= len(LINE) <= MAX_CHARS, f"entry must be 1-{MAX_CHARS} characters"
 
 
 def main():
